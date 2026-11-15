@@ -1,1 +1,1 @@
-npx biome ci --colors=off --reporter=summary
+npm run --silent lint:staged
