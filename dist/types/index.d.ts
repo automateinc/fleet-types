@@ -51,7 +51,6 @@ export * from "./attendance";
 export * from "./attendance-action";
 export * from "./attendance-count";
 export * from "./attendance-draft";
-export * from "./attendance-leave-reason";
 export * from "./attendance-patrol";
 export * from "./attendance-patrol-point";
 export * from "./attendance-presence-check";

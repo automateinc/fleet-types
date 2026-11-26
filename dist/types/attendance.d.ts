@@ -1,4 +1,4 @@
-import { IAttendanceLeaveReason, ICoords, IFile } from ".";
+import { ICoords, IFile } from ".";
 
 export interface IAttendance {
 	id: string;
@@ -21,8 +21,7 @@ export interface IAttendance {
 	employeeId?: string;
 
 	employeeStatus?: "PRESENT" | "ABSENT" | "REROUTED";
-	leaveReason?: IAttendanceLeaveReason;
-	leaveReasonId?: string;
+	leaveTypeId?: string | null;
 	notes?: string;
 	reroutedAttendanceId?: string;
 	scheduleDate: string;
