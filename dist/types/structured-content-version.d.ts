@@ -18,5 +18,4 @@ export interface IStructuredContentVersion {
 	datasetId: string | null;
 	navigationId: string | null;
 	urlOverride: string | null;
-	presentationForId: string | null;
 }
