@@ -29,6 +29,7 @@ export type StructuredViewNode = { visibleWhen?: StructuredViewCondition; size?:
 			type: "QUERY_EXPORT";
 			availabilityBinding?: string;
 			countField?: string;
+			tableMenu?: boolean;
 			exports: {
 				binding: string;
 				columns: StructuredViewColumn[];
@@ -42,7 +43,18 @@ export type StructuredViewNode = { visibleWhen?: StructuredViewCondition; size?:
 	| { id: string; type: "QUERY_PRESENTATION"; binding: string; content: StructuredPresentation }
 	| { id: string; type: "BUTTON"; label: string; action: StructuredViewAction }
 	| { id: string; type: "QUERY_NOTICE"; binding: string; messageField: string; levelField?: string }
-	| { id: string; type: "FILTERS"; gap?: number; layout?: "wrap" | "row"; controls: StructuredViewControl[] }
+	| {
+			id: string;
+			type: "FILTERS";
+			gap?: number;
+			layout?: "wrap" | "row";
+			controls: StructuredViewControl[];
+			toolbar?: {
+				defaultOpen?: boolean;
+				reset?: { binding: string; fields: Record<string, string> };
+				summary?: { binding: string; content: StructuredPresentation };
+			};
+	  }
 	| {
 			id: string;
 			type: "TABS" | "COLLAPSE";
@@ -80,6 +92,8 @@ export type StructuredViewNode = { visibleWhen?: StructuredViewCondition; size?:
 			binding: string;
 			columns: StructuredViewColumn[];
 			searchFields?: string[];
+			searchParameter?: string;
+			searchUrlKey?: string;
 			filterFields?: {
 				key: string;
 				title: string;
