@@ -101,6 +101,7 @@ export type StructuredViewNode = { visibleWhen?: StructuredViewCondition; size?:
 				options?: { label: string; value: string }[];
 			}[];
 			pageSize?: number;
+			rowWarning?: { binding: string; column: string; field: string; when: StructuredViewCondition };
 			summary?: {
 				binding: string;
 				cells: {
