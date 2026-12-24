@@ -20,6 +20,8 @@ export interface StructuredViewControl {
 	defaultValue?: StructuredQueryParameterValue;
 	multiple?: boolean;
 	currentPeriod?: boolean;
+	weekStart?: "region" | number;
+	timezone?: number;
 	dateFormat?: string;
 	disableFuture?: boolean;
 	help?: string;
