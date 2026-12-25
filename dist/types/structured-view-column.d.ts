@@ -1,8 +1,10 @@
 import type { StructuredPresentation } from "./structured-presentation";
+import type { StructuredColumnKind } from "./structured-query-definition";
 import type { StructuredViewAction } from "./structured-view-action";
 import type { StructuredViewCondition } from "./structured-view-condition";
 
 export interface StructuredViewColumn {
+	valueKind?: StructuredColumnKind;
 	headerPath?: string[];
 	visibleWhen?: StructuredViewCondition;
 	content?: StructuredPresentation;

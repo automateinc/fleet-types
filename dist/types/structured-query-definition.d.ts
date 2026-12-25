@@ -118,6 +118,22 @@ export type StructuredQueryStep = { name: string } & (
 			>;
 	  }
 );
+export type StructuredColumnKind =
+	| "text"
+	| "identifier"
+	| "number"
+	| "currency"
+	| "percent"
+	| "boolean"
+	| "date"
+	| "datetime"
+	| "epochMs"
+	| "time"
+	| "hours"
+	| "minutes"
+	| "seconds"
+	| "days";
+
 /** The normalized definition stored by the query model after API validation. */
 export type StructuredQueryDefinition = {
 	version: 1;
@@ -126,5 +142,8 @@ export type StructuredQueryDefinition = {
 		"string" | "number" | "boolean" | "date" | "company" | "employee" | "employeeGroup" | "employeeStatus" | "array"
 	>;
 	steps: StructuredQueryStep[];
-	outputs: Record<string, { from: string; name?: string; sort: StructuredQuerySort[] }>;
+	outputs: Record<
+		string,
+		{ columnKinds?: Record<string, StructuredColumnKind>; from: string; name?: string; sort: StructuredQuerySort[] }
+	>;
 };
